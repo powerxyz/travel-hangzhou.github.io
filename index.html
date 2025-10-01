@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialogue: 如何在中国杭州旅行 (How to Travel in Hangzhou, China)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .tts-button, .control-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .tts-button:hover, .control-button:hover {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+        .tts-button:active, .control-button:active {
+            transform: scale(0.98);
+        }
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        input[type="radio"]:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        input[type="radio"]:checked:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">如何在中国杭州旅行 (How to Travel in Hangzhou, China)</h1>
+            <p class="text-md md:text-lg text-gray-600 mt-2">A Bilingual Exploration</p>
+            <p class="text-md md:text-lg text-gray-600 mt-2">一个双语探索专题</p>
+            
+            <div id="global-controls" class="mt-6 p-4 bg-white rounded-xl shadow-md">
+                <div class="flex items-center justify-center space-x-2 md:space-x-4">
+                    <button id="play-all-btn" class="control-button bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M4.018 15.132A1.25 1.25 0 013 13.91V6.09a1.25 1.25 0 011.854-1.08l7.06 3.912a1.25 1.25 0 010 2.162l-7.06 3.912a1.25 1.25 0 01-1.854-.962z"></path></svg>
+                        全部朗读
+                    </button>
+                    <button id="pause-btn" class="control-button bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full flex items-center">
+                         <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 4.5a.75.75 0 00-1.5 0v11a.75.75 0 001.5 0v-11zm8.5 0a.75.75 0 00-1.5 0v11a.75.75 0 001.5 0v-11z"></path></svg>
+                        暂停
+                    </button>
+                    <button id="resume-btn" class="control-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full flex items-center">
+                       <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M4.018 15.132A1.25 1.25 0 013 13.91V6.09a1.25 1.25 0 011.854-1.08l7.06 3.912a1.25 1.25 0 010 2.162l-7.06 3.912a1.25 1.25 0 01-1.854-.962z"></path></svg>
+                        继续
+                    </button>
+                    <button id="stop-btn" class="control-button bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M5 5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V6a1 1 0 00-1-1H5z"></path></svg>
+                        停止
+                    </button>
+                </div>
+                <div id="mode-selector" class="mt-4 flex justify-center items-center space-x-4 md:space-x-6 text-sm text-gray-700 border-t pt-4 border-gray-200">
+                    <span class="font-semibold">朗读模式:</span>
+                    <label class="flex items-center space-x-1 cursor-pointer hover:text-blue-600">
+                        <input type="radio" name="playbackMode" value="bilingual" checked class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                        <span>中英双语</span>
+                    </label>
+                    <label class="flex items-center space-x-1 cursor-pointer hover:text-blue-600">
+                        <input type="radio" name="playbackMode" value="en-only" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                        <span>仅英文</span>
+                    </label>
+                    <label class="flex items-center space-x-1 cursor-pointer hover:text-blue-600">
+                        <input type="radio" name="playbackMode" value="zh-only" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                        <span>仅中文</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main id="sentences-container" class="space-y-6">
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>&copy; 2024 Bilingual Learning Project. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const sentences = [
+            // ** 将生成的关于 {主题} 的句子数据放在这里 **
+            { en: "Welcome to Hangzhou, a city renowned for its scenic beauty and rich cultural heritage.", zh: "欢迎来到杭州，这是一座以其风景秀丽和丰富的文化遗产而闻名的城市。" },
+            { en: "The best time to visit Hangzhou is in the spring or autumn to enjoy pleasant weather.", zh: "访问杭州的最佳时间是春季或秋季，以享受宜人的天气。" },
+            { en: "Before you travel, make sure your passport and Chinese visa are valid.", zh: "在旅行之前，请确保您的护照和中国签证有效。" },
+            { en: "Hangzhou is often called 'Heaven on Earth' for its stunning landscapes.", zh: "杭州因其绝美的风景而常被称为“人间天堂”。" },
+            { en: "The iconic West Lake is a UNESCO World Heritage site and a must-see attraction.", zh: "标志性的西湖是联合国教科文组织世界遗产，也是必游的景点。" },
+            { en: "You can rent a boat to explore the vast and beautiful West Lake.", zh: "您可以租一艘船来探索广阔而美丽的西湖。" },
+            { en: "Strolling along the Su Causeway is a classic way to experience the lake's charm.", zh: "漫步苏堤是体验西湖魅力的经典方式。" },
+            { en: "Lingyin Temple is one of China's largest and most significant Buddhist temples.", zh: "灵隐寺是中国最大、最重要的佛教寺庙之一。" },
+            { en: "Remember to dress respectfully when visiting temples and religious sites.", zh: "参观寺庙和宗教场所时，请记得穿着得体。" },
+            { en: "The Leifeng Pagoda offers a panoramic view of West Lake from its top.", zh: "从雷峰塔顶可以欣赏到西湖的全景。" },
+            { en: "Hefang Street is a bustling pedestrian street where you can find local snacks and souvenirs.", zh: "河坊街是一条繁华的步行街，您可以在那里找到当地小吃和纪念品。" },
+
+            { en: "Don't miss trying Hangzhou's famous local cuisine.", zh: "不要错过品尝杭州著名的本地美食。" },
+            { en: "Dongpo Pork is a signature dish, known for its rich flavor and tender texture.", zh: "东坡肉是一道招牌菜，以其浓郁的风味和鲜嫩的口感而闻名。" },
+            { en: "West Lake Fish in Vinegar Gravy is another local specialty you should try.", zh: "西湖醋鱼是您应该尝试的另一道地方特色菜。" },
+            { en: "Hangzhou is famous for its Longjing tea, also known as Dragon Well tea.", zh: "杭州以其龙井茶而闻名。" },
+            { en: "You can visit the Longjing tea plantations to learn about tea culture and enjoy a tasting.", zh: "您可以参观龙井茶园，了解茶文化并品尝香茗。" },
+            { en: "Mobile payments like Alipay and WeChat Pay are extremely common in Hangzhou.", zh: "像支付宝和微信支付这样的移动支付在杭州极为普遍。" },
+            { en: "It's a good idea to set up a mobile payment account for convenience.", zh: "为了方便起见，最好设置一个移动支付账户。" },
+            { en: "The Hangzhou Metro is a fast and efficient way to get around the city.", zh: "杭州地铁是游览城市快捷高效的方式。" },
+            { en: "Public bikes are widely available and perfect for short trips around West Lake.", zh: "公共自行车随处可见，非常适合环西湖短途骑行。" },
+            { en: "Taxis and ride-hailing services like Didi are also convenient options for transportation.", zh: "出租车和像滴滴这样的网约车服务也是便捷的交通选择。" },
+
+            { en: "Learning a few basic Mandarin phrases will be very helpful during your trip.", zh: "学习一些基本的普通话短语对您的旅行会非常有帮助。" },
+            { en: "For example, 'Nǐ hǎo' means 'hello' and 'Xièxiè' means 'thank you'.", zh: "例如，“你好”意思是 'hello'，“谢谢”意思是 'thank you'。" },
+            { en: "The Impression West Lake show is a spectacular performance on the lake itself.", zh: "《印象西湖》是在湖面上进行的一场壮观的演出。" },
+            { en: "Booking tickets in advance for popular attractions and shows is highly recommended.", zh: "强烈建议您提前预订热门景点和演出的门票。" },
+            { en: "The Grand Canal, another World Heritage site, runs through Hangzhou.", zh: "另一处世界遗产京杭大运河穿过杭州。" },
+            { en: "A boat trip on the Grand Canal offers a different perspective of the city's history.", zh: "乘船游览京杭大运河可以从不同角度了解这座城市的历史。" },
+            { en: "Xixi National Wetland Park provides a peaceful escape into nature.", zh: "西溪国家湿地公园提供了一个宁静的自然之所。" },
+            { en: "Hangzhou is a hub for silk production, so consider buying some high-quality silk products.", zh: "杭州是丝绸生产的中心，所以可以考虑购买一些高品质的丝绸产品。" },
+            { en: "The China National Silk Museum is a great place to learn about the history of silk.", zh: "中国丝绸博物馆是了解丝绸历史的好地方。" },
+            { en: "Many shopping malls and department stores are located around the city center.", zh: "许多购物中心和百货商店都位于市中心附近。" },
+
+            { en: "Stay hydrated, especially if you are visiting during the hot summer months.", zh: "请保持身体水分充足，尤其是在炎热的夏季来访时。" },
+            { en: "High-speed trains connect Hangzhou to other major cities like Shanghai and Beijing.", zh: "高铁将杭州与上海、北京等其他主要城市连接起来。" },
+            { en: "You can book train tickets online or at the railway station.", zh: "您可以在网上或在火车站预订火车票。" },
+            { en: "Free Wi-Fi is available in many public places, such as airports and metro stations.", zh: "许多公共场所都提供免费Wi-Fi，例如机场和地铁站。" },
+            { en: "However, a local SIM card or a portable Wi-Fi device is recommended for constant connectivity.", zh: "然而，为了保持持续的网络连接，建议使用本地SIM卡或便携式Wi-Fi设备。" },
+            { en: "Qinghefang Ancient Street is another great place to experience the city's old charm.", zh: "清河坊古街是体验城市古老魅力的另一个好去处。" },
+            { en: "Try some local street food, but always choose clean and popular stalls.", zh: "尝尝当地的街头小吃，但一定要选择干净且受欢迎的摊位。" },
+            { en: "The locals in Hangzhou are generally friendly and willing to help tourists.", zh: "杭州的当地人通常很友好，乐于帮助游客。" },
+            { en: "A translation app on your phone can be a lifesaver for communication.", zh: "手机上的翻译应用可以在沟通时帮上大忙。" },
+            { en: "The Nine Creeks and Eighteen Gullies is a beautiful hiking trail for nature lovers.", zh: "九溪十八涧是一条适合自然爱好者的美丽徒步路线。" },
+            { en: "Be prepared for crowds, especially at major attractions during public holidays.", zh: "要为拥挤的人群做好准备，尤其是在公共假期的主要景点。" },
+            { en: "The water of the Qiantang River is famous for its spectacular tidal bore.", zh: "钱塘江以其壮观的潮汐而闻名。" },
+            { en: "Check the tide schedule if you wish to see this natural phenomenon.", zh: "如果您想观看这一自然现象，请查询潮汐时间表。" },
+            { en: "The Museum of Traditional Chinese Medicine offers insights into ancient healing practices.", zh: "中药博物馆让人们可以了解到古老的中医实践。" },
+            { en: "You can find a wide range of accommodations, from budget hostels to luxury hotels.", zh: "您可以找到从经济型旅馆到豪华酒店的各种住宿选择。" },
+            { en: "Book your accommodation in advance, particularly during peak tourist season.", zh: "请提前预订住宿，尤其是在旅游旺季。" },
+            { en: "Always carry some cash, as some smaller shops may not accept mobile payments.", zh: "随时带些现金，因为一些小商店可能不接受移动支付。" },
+            { en: "Hangzhou's blend of natural beauty and modern city life is truly unique.", zh: "杭州将自然美景与现代都市生活融为一体，确实独一无二。" },
+            { en: "Enjoy your unforgettable journey in Hangzhou!", zh: "祝您在杭州有一段难忘的旅程！" }
+        ];
+
+        // --- 以下为功能代码，请勿修改 ---
+
+        const container = document.getElementById('sentences-container');
+        const synth = window.speechSynthesis;
+
+        const playAllBtn = document.getElementById('play-all-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const resumeBtn = document.getElementById('resume-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const modeSelector = document.getElementById('mode-selector');
+
+        let currentSentenceIndex = 0;
+        let isGloballyPlaying = false;
+        let isPaused = false;
+        let playbackMode = 'bilingual';
+        
+        function updateControlStates() {
+            playAllBtn.disabled = isGloballyPlaying && !isPaused;
+            pauseBtn.disabled = !isGloballyPlaying || isPaused;
+            resumeBtn.disabled = !isGloballyPlaying || !isPaused;
+            stopBtn.disabled = !isGloballyPlaying;
+        }
+
+        function speak(text, lang, onEndCallback = null) {
+            if (synth.speaking && !isGloballyPlaying) {
+                 synth.cancel();
+            }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            if (onEndCallback) {
+                utterance.onend = onEndCallback;
+            }
+            utterance.onerror = function (event) {
+                console.error('SpeechSynthesisUtterance.onerror', event);
+                if(isGloballyPlaying && onEndCallback) onEndCallback();
+            };
+            synth.speak(utterance);
+        }
+        
+        function playNextSentence() {
+            if (!isGloballyPlaying || currentSentenceIndex >= sentences.length) {
+                stopPlayback();
+                return;
+            }
+
+            const sentence = sentences[currentSentenceIndex];
+            
+            document.querySelectorAll('.sentence-block').forEach((block, index) => {
+                if(index === currentSentenceIndex) {
+                    block.classList.add('bg-blue-100', 'border-blue-400');
+                    block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    block.classList.remove('bg-blue-100', 'border-blue-400');
+                }
+            });
+
+            const nextStep = () => {
+                if (isGloballyPlaying) {
+                    currentSentenceIndex++;
+                    playNextSentence();
+                }
+            };
+
+            switch(playbackMode) {
+                case 'en-only':
+                    speak(sentence.en, 'en-US', nextStep);
+                    break;
+                case 'zh-only':
+                    speak(sentence.zh, 'zh-CN', nextStep);
+                    break;
+                case 'bilingual':
+                default:
+                    speak(sentence.en, 'en-US', () => {
+                        if (isGloballyPlaying) {
+                            speak(sentence.zh, 'zh-CN', nextStep);
+                        }
+                    });
+                    break;
+            }
+        }
+        
+        function playAll() {
+            if (isGloballyPlaying) return;
+            isGloballyPlaying = true;
+            isPaused = false;
+            currentSentenceIndex = 0;
+            synth.cancel(); 
+            updateControlStates();
+            playNextSentence();
+        }
+
+        function pausePlayback() {
+            if (isGloballyPlaying && !isPaused) {
+                isPaused = true;
+                synth.pause();
+                updateControlStates();
+            }
+        }
+        
+        function resumePlayback() {
+            if (isGloballyPlaying && isPaused) {
+                isPaused = false;
+                synth.resume();
+                updateControlStates();
+            }
+        }
+
+        function stopPlayback() {
+            isGloballyPlaying = false;
+            isPaused = false;
+            synth.cancel();
+            currentSentenceIndex = 0;
+            document.querySelectorAll('.sentence-block').forEach(block => {
+                block.classList.remove('bg-blue-100', 'border-blue-400');
+            });
+            updateControlStates();
+        }
+        
+        playAllBtn.addEventListener('click', playAll);
+        pauseBtn.addEventListener('click', pausePlayback);
+        resumeBtn.addEventListener('click', resumePlayback);
+        stopBtn.addEventListener('click', stopPlayback);
+        
+        modeSelector.addEventListener('change', (event) => {
+            if (event.target.name === 'playbackMode') {
+                playbackMode = event.target.value;
+                if (isGloballyPlaying) {
+                    stopPlayback();
+                }
+            }
+        });
+
+        sentences.forEach((sentence, index) => {
+            const sentenceBlock = document.createElement('div');
+            sentenceBlock.className = 'sentence-block bg-white p-4 rounded-lg shadow-sm border border-gray-200 transition-colors duration-300';
+            
+            sentenceBlock.innerHTML = `
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center font-bold text-sm">${index + 1}</div>
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-gray-800 text-base md:text-lg flex-grow mr-2">${sentence.en}</p>
+                            <button class="tts-button flex-shrink-0 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center" data-lang="en-US" data-text="${sentence.en}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 8.464a5 5 0 000 7.072m2.828-9.9a9 9 0 000 12.728m0 0l-2.828-2.828m2.828 2.828l2.828-2.828" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-600 text-base md:text-lg flex-grow mr-2">${sentence.zh}</p>
+                            <button class="tts-button flex-shrink-0 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center" data-lang="zh-CN" data-text="${sentence.zh}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 8.464a5 5 0 000 7.072m2.828-9.9a9 9 0 000 12.728m0 0l-2.828-2.828m2.828 2.828l2.828-2.828" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(sentenceBlock);
+        });
+
+        container.addEventListener('click', function(event) {
+            const button = event.target.closest('.tts-button');
+            if (button) {
+                stopPlayback();
+                const text = button.dataset.text;
+                const lang = button.dataset.lang;
+                speak(text, lang);
+            }
+        });
+
+        updateControlStates();
+
+    </script>
+
+</body>
+</html>
